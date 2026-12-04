@@ -345,38 +345,62 @@ export function HorsesRaceOverlay({
 
               {/* Cavalinhos (iniciam limpos após a barra esquerda e atravessam a faixa quadriculada >100%) */}
               <div className="absolute left-[196px] right-[280px] top-[16px] bottom-0 overflow-visible">
-                {runners.map((runner, idx) => {
-                  const { participant } = runner;
-                  const stableIdx = Number.isFinite(participant.sortOrder)
-                    ? Math.abs(Math.trunc(participant.sortOrder))
-                    : idx;
-                  const champIdx = runner.isChampion
-                    ? champions.findIndex((c) => c.participant.id === participant.id)
-                    : -1;
-                  const lane =
-                    runner.isChampion && champIdx >= 0
-                      ? champions.length === 1
-                        ? 1
-                        : champIdx % 3
-                      : stableIdx % 3;
-                  const isTurbo = (showEventBurst && runner.justScoredPts > 0) || runner.isChampion;
-                  const isLeader = runner.rank === 1 && decidedCount > 0 && runner.pts > 0;
-                  const tieNudge = runner.isChampion
-                    ? Math.floor(Math.max(0, champIdx) / 3) * 20
-                    : (Math.floor(stableIdx / 3) % 3) * 14;
+                {(() => {
+                  // Conta quantos corredores compartilham a mesma raia e mesma pontuação para descolar empates
+                  const bucketSeen = new Map<string, number>();
+                  const bucketTotal = new Map<string, number>();
+                  const computed = runners.map((runner, idx) => {
+                    const stableIdx = Number.isFinite(runner.participant.sortOrder)
+                      ? Math.abs(Math.trunc(runner.participant.sortOrder))
+                      : idx;
+                    const champIdx = runner.isChampion
+                      ? champions.findIndex((c) => c.participant.id === runner.participant.id)
+                      : -1;
+                    const lane =
+                      runner.isChampion && champIdx >= 0
+                        ? champions.length === 1
+                          ? 1
+                          : champIdx % 3
+                        : stableIdx % 3;
+                    const key = `${lane}:${runner.pts}:${runner.isChampion ? 1 : 0}`;
+                    const posInBucket = bucketSeen.get(key) ?? 0;
+                    bucketSeen.set(key, posInBucket + 1);
+                    bucketTotal.set(key, posInBucket + 1);
+                    return { runner, lane, champIdx, key, posInBucket };
+                  });
 
-                  return (
-                    <div
-                      key={participant.id}
-                      className="absolute transition-all duration-[1150ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-                      style={{
-                        left: runner.isChampion
-                          ? `calc(100% + 14px + ${tieNudge}px)`
-                          : `calc(${runner.progressPct * 0.84}% + ${tieNudge}px)`,
-                        top: `${LANE_TOPS[lane]}px`,
-                        zIndex: runner.isChampion ? 50 : isTurbo ? 40 : isLeader ? 30 : 10 + lane,
-                      }}
-                    >
+                  return computed.map(({ runner, lane, champIdx, key, posInBucket }) => {
+                    const { participant } = runner;
+                    const totalInBucket = bucketTotal.get(key) ?? 1;
+                    const isTurbo = (showEventBurst && runner.justScoredPts > 0) || runner.isChampion;
+                    const isLeader = runner.rank === 1 && decidedCount > 0 && runner.pts > 0;
+                    // Quando dois empatam na mesma raia, desloca um pouco em X e Y para ambos os rostos/nomes aparecerem
+                    const tieNudgeX = runner.isChampion
+                      ? Math.floor(Math.max(0, champIdx) / 3) * 20
+                      : posInBucket * 48;
+                    const tieNudgeY =
+                      totalInBucket > 1 && !runner.isChampion
+                        ? (posInBucket % 2 === 0 ? -12 : 14)
+                        : 0;
+
+                    return (
+                      <div
+                        key={participant.id}
+                        className="absolute transition-all duration-[1150ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        style={{
+                          left: runner.isChampion
+                            ? `calc(100% + 14px + ${tieNudgeX}px)`
+                            : `calc(${runner.progressPct * 0.82}% + ${tieNudgeX}px)`,
+                          top: `${LANE_TOPS[lane] + tieNudgeY}px`,
+                          zIndex: runner.isChampion
+                            ? 50
+                            : isTurbo
+                              ? 40
+                              : isLeader
+                                ? 30
+                                : 10 + lane + posInBucket,
+                        }}
+                      >
                       {runner.isChampion ? (
                         <div className="absolute -top-9 left-[48px] -translate-x-1/2 z-50 whitespace-nowrap rounded-full bg-gradient-to-r from-[#ffb52e] to-[#fde047] px-3.5 py-0.5 text-[14px] font-black uppercase tracking-wider text-[#140928] shadow-[0_0_24px_rgba(255,181,46,0.95)] animate-bounce">
                           🏆 CAMPEÃO!
@@ -456,9 +480,10 @@ export function HorsesRaceOverlay({
                           </span>
                         </div>
                       </div>
-                    </div>
-                  );
-                })}
+                      </div>
+                    );
+                  });
+                })()}
               </div>
             </div>
           </>
