@@ -144,7 +144,7 @@ export function OverlaySettingsTab({ state, api, applyState, notify }: AdminTabP
             {[
               <>Em <b>Fontes</b>, clique em <b>+</b> e escolha <b>Navegador</b> (Browser Source).</>,
               <>Cole a URL do OBS acima no campo <b>URL</b>.</>,
-              <>Defina <b>Largura 1920</b> e <b>Altura 1080</b>.</>,
+              <>Defina <b>Largura 1920</b> e <b>Altura 1080</b> e aperte <b>Ctrl + F</b> (Transformar → Ajustar à tela) no OBS.</>,
               <>Deixe o <b>CSS personalizado vazio</b>. O fundo já é transparente.</>,
             ].map((step, i) => (
               <li key={i} className="flex gap-2.5">

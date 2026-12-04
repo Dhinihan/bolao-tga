@@ -8,7 +8,7 @@ import { RunnerAvatar } from './RunnerAvatar';
 
 const CANVAS_W = 1920;
 const CANVAS_H = 1080;
-const LANE_TOPS = [22, 84, 146];
+const LANE_TOPS = [18, 108, 198];
 
 interface HorsesRaceOverlayProps {
   state: BolaoStateResponse;
@@ -22,7 +22,7 @@ function HorseSvg({ color, turbo }: { color: string; turbo: boolean }) {
   return (
     <svg
       viewBox="0 0 74 52"
-      className="w-[74px] h-[52px] drop-shadow-[0_4px_6px_rgba(0,0,0,0.65)] overflow-visible"
+      className="w-[96px] h-[68px] drop-shadow-[0_5px_8px_rgba(0,0,0,0.75)] overflow-visible"
     >
       {/* Poeirinha nas patas quando em turbo */}
       {turbo && (
@@ -175,7 +175,7 @@ export function HorsesRaceOverlay({
             {showChampionBanner ? (
               <div
                 key={`champ-${champions.map((c) => c.participant.id).join('-')}`}
-                className="animate-banner-pop absolute left-8 bottom-[252px] max-w-[880px] rounded-2xl border-[3px] border-[#ffb52e] px-7 py-5 shadow-[0_18px_55px_rgba(255,181,46,0.4)] backdrop-blur-md"
+                className="animate-banner-pop absolute left-8 bottom-[328px] max-w-[920px] rounded-2xl border-[3px] border-[#ffb52e] px-7 py-5 shadow-[0_18px_55px_rgba(255,181,46,0.4)] backdrop-blur-md"
                 style={{
                   background:
                     'linear-gradient(135deg, rgba(46,24,6,0.96) 0%, rgba(28,12,56,0.96) 65%, rgba(46,24,6,0.96) 100%)',
@@ -186,15 +186,15 @@ export function HorsesRaceOverlay({
                     <Trophy className="w-9 h-9 text-[#1a0d33]" />
                   </div>
                   <div>
-                    <div className="inline-flex items-center gap-2 rounded-md bg-[#ffb52e] px-2.5 py-0.5 text-[12px] font-black uppercase tracking-[0.18em] text-[#1a0d33]">
+                    <div className="inline-flex items-center gap-2 rounded-md bg-[#ffb52e] px-2.5 py-0.5 text-[13px] font-black uppercase tracking-[0.18em] text-[#1a0d33]">
                       <Flag className="w-3.5 h-3.5" />
                       CRUZOU A LINHA DE CHEGADA · FIM DO BOLÃO!
                     </div>
-                    <div className="mt-1 text-[34px] font-black leading-tight text-white">
+                    <div className="mt-1 text-[36px] font-black leading-tight text-white">
                       👑 {champions.map((c) => c.participant.name).join(' & ')}{' '}
                       <span className="text-[#ffb52e]">({champions[0].pts} pts)</span>
                     </div>
-                    <div className="mt-0.5 text-[14px] font-bold text-[#fde68a]">
+                    <div className="mt-0.5 text-[16px] font-bold text-[#fde68a]">
                       {champions.length > 1
                         ? 'Empate épico no topo!'
                         : 'Campeão oficial do Bolão TGA 2026!'}{' '}
@@ -208,45 +208,45 @@ export function HorsesRaceOverlay({
               lastEvent && (
                 <div
                   key={lastEvent.seq}
-                  className="animate-banner-pop absolute left-8 bottom-[252px] max-w-[780px] rounded-2xl border-2 border-[#ffb52e]/70 px-6 py-4 shadow-[0_14px_40px_rgba(0,0,0,0.65)] backdrop-blur-md"
+                  className="animate-banner-pop absolute left-8 bottom-[328px] max-w-[840px] rounded-2xl border-2 border-[#ffb52e]/75 px-6 py-4 shadow-[0_14px_40px_rgba(0,0,0,0.7)] backdrop-blur-md"
                   style={{
-                    background: `linear-gradient(135deg, rgba(26,13,51,${Math.min(0.95, bgOpacity + 0.15)}), rgba(48,18,92,${Math.min(0.95, bgOpacity + 0.1)}))`,
+                    background: `linear-gradient(135deg, rgba(26,13,51,${Math.min(0.96, bgOpacity + 0.15)}), rgba(48,18,92,${Math.min(0.96, bgOpacity + 0.1)}))`,
                   }}
                 >
                   <div className="flex items-center gap-3 mb-1.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#ffb52e] px-2.5 py-0.5 text-[13px] font-black uppercase tracking-wider text-[#1a0d33]">
-                      <Trophy className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#ffb52e] px-2.5 py-0.5 text-[14px] font-black uppercase tracking-wider text-[#1a0d33]">
+                      <Trophy className="w-4 h-4" />
                       {lastEvent.pts > 1 ? `GOTY · +${lastEvent.pts} PTS!` : `Prêmio #${decidedCount}`}
                     </span>
-                    <span className="text-[16px] font-bold uppercase tracking-wider text-[#c9a8ff]">
+                    <span className="text-[18px] font-bold uppercase tracking-wider text-[#c9a8ff]">
                       {lastEvent.catName}
                     </span>
                   </div>
-                  <div className="text-[28px] font-black leading-tight text-white">
+                  <div className="text-[32px] font-black leading-tight text-white">
                     ★ {lastEvent.winnerLabel}
                     {lastEvent.winnerSub && (
-                      <span className="ml-2 text-[16px] font-bold text-white/55">
+                      <span className="ml-2 text-[18px] font-bold text-white/60">
                         {lastEvent.winnerSub}
                       </span>
                     )}
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
                     {lastEvent.scorers.length > 0 ? (
                       <>
-                        <span className="text-[13px] font-bold uppercase tracking-wider text-[#5ee6a8] mr-1">
+                        <span className="text-[15px] font-bold uppercase tracking-wider text-[#5ee6a8] mr-1">
                           Galoparam (+{lastEvent.pts}):
                         </span>
                         {lastEvent.scorers.map((name) => (
                           <span
                             key={name}
-                            className="rounded-full bg-[#5ee6a8]/20 border border-[#5ee6a8]/55 px-2.5 py-0.5 text-[13px] font-bold text-[#c6ffdf]"
+                            className="rounded-full bg-[#5ee6a8]/20 border border-[#5ee6a8]/60 px-3 py-0.5 text-[15px] font-bold text-[#c6ffdf]"
                           >
                             {name}
                           </span>
                         ))}
                       </>
                     ) : (
-                      <span className="text-[14px] font-semibold text-white/65">
+                      <span className="text-[16px] font-semibold text-white/70">
                         Ninguém acertou essa. O pelotão ficou parado!
                       </span>
                     )}
@@ -255,9 +255,9 @@ export function HorsesRaceOverlay({
               )
             )}
 
-            {/* Pista Hipódromo no Rodapé */}
+            {/* Pista Hipódromo no Rodapé (312px — otimizada para leitura na Twitch/celular) */}
             <div
-              className="absolute inset-x-0 bottom-0 h-[236px] border-t-[3px] border-[#ffb52e]/80 overflow-hidden"
+              className="absolute inset-x-0 bottom-0 h-[312px] border-t-[4px] border-[#ffb52e]/85 overflow-hidden"
               style={{
                 background: `linear-gradient(180deg, rgba(24,14,48,${bgOpacity}) 0%, rgba(17,32,38,${Math.min(0.96, bgOpacity + 0.06)}) 25%, rgba(16,44,36,${Math.min(0.96, bgOpacity + 0.08)}) 100%)`,
                 backdropFilter: bgOpacity > 0.05 ? 'blur(10px)' : 'none',
@@ -265,82 +265,86 @@ export function HorsesRaceOverlay({
             >
               {/* Cercadinho superior estilo hipódromo */}
               <div
-                className="absolute inset-x-0 top-0 h-[14px] opacity-85"
+                className="absolute inset-x-0 top-0 h-[16px] opacity-85"
                 style={{
                   backgroundImage:
-                    'repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 4px, transparent 4px 64px)',
-                  borderBottom: '2px solid rgba(255,181,46,0.55)',
+                    'repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 5px, transparent 5px 68px)',
+                  borderBottom: '2px solid rgba(255,181,46,0.6)',
                 }}
               />
 
               {/* Divisórias das 3 raias */}
-              <div className="absolute left-[150px] right-[250px] top-[76px] border-t border-dashed border-white/18" />
-              <div className="absolute left-[150px] right-[250px] top-[138px] border-t border-dashed border-white/18" />
+              <div className="absolute left-[180px] right-[280px] top-[112px] border-t border-dashed border-white/22" />
+              <div className="absolute left-[180px] right-[280px] top-[202px] border-t border-dashed border-white/22" />
 
               {/* Marcações de pontuação na pista */}
               {[0.25, 0.5, 0.75].map((frac) => (
                 <div
                   key={frac}
-                  className="absolute top-[16px] bottom-[8px] border-l border-dashed border-white/12 flex flex-col justify-end pb-1 pl-1.5"
-                  style={{ left: `calc(162px + (100% - 412px) * ${frac})` }}
+                  className="absolute top-[18px] bottom-[8px] border-l border-dashed border-white/15 flex flex-col justify-end pb-1.5 pl-2"
+                  style={{ left: `calc(200px + (100% - 480px) * ${frac})` }}
                 >
-                  <span className="font-mono-num text-[11px] font-bold text-white/35">
+                  <span className="font-mono-num text-[14px] font-bold text-white/45">
                     {Math.round(maxScalePts * frac)} pts
                   </span>
                 </div>
               ))}
 
               {/* Selo lateral esquerdo (Largada) */}
-              <div className="absolute left-0 top-[14px] bottom-0 w-[148px] bg-gradient-to-r from-[#140928]/90 to-[#140928]/45 border-r border-[#c9a8ff]/25 flex flex-col items-center justify-center px-3 text-center">
-                <span className="inline-flex items-center gap-1 rounded bg-[#ff2e6e] px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-white">
+              <div className="absolute left-0 top-[16px] bottom-0 w-[176px] bg-gradient-to-r from-[#140928]/95 to-[#140928]/65 border-r-2 border-[#c9a8ff]/35 flex flex-col items-center justify-center px-3 text-center">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#ff2e6e] px-2.5 py-1 text-[12px] font-black uppercase tracking-widest text-white">
                   {isFinished ? 'ENCERRADO' : 'AO VIVO'}
                 </span>
-                <div className="mt-1.5 text-[15px] font-black uppercase tracking-tight text-white leading-tight">
+                <div className="mt-2.5 text-[20px] font-black uppercase tracking-tight text-white leading-tight">
                   Bolão
                   <span className="block text-[#ffb52e]">TGA 2026</span>
                 </div>
-                <div className="mt-2 font-mono-num text-[18px] font-extrabold text-[#c9a8ff]">
+                <div className="mt-3 font-mono-num text-[26px] font-black text-[#c9a8ff] leading-none">
                   {decidedCount}/{TOTAL_CATEGORIES}
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-white/50">
+                <div className="mt-1 text-[12px] font-bold uppercase tracking-widest text-white/60">
                   prêmios
                 </div>
               </div>
 
               {/* Linha de chegada quadriculada + Winner's Circle */}
               <div
-                className={`absolute right-0 top-[14px] bottom-0 w-[250px] flex items-center justify-end pr-6 transition-all duration-700 ${
+                className={`absolute right-0 top-[16px] bottom-0 w-[280px] flex items-center justify-end pr-6 transition-all duration-700 ${
                   isFinished
                     ? 'bg-gradient-to-l from-[#ffb52e]/30 via-[#ffb52e]/14 to-transparent'
-                    : 'bg-gradient-to-l from-[#1a0d33]/90 via-[#1a0d33]/40 to-transparent'
+                    : 'bg-gradient-to-l from-[#1a0d33]/92 via-[#1a0d33]/45 to-transparent'
                 }`}
               >
                 <div
-                  className="absolute left-0 top-0 bottom-0 w-[20px] opacity-95 shadow-[0_0_20px_rgba(255,181,46,0.45)]"
+                  className="absolute left-0 top-0 bottom-0 w-[24px] opacity-95 shadow-[0_0_22px_rgba(255,181,46,0.5)]"
                   style={{
                     backgroundImage: 'repeating-conic-gradient(#ffffff 0% 25%, #120822 0% 50%)',
-                    backgroundSize: '16px 16px',
+                    backgroundSize: '18px 18px',
                   }}
                 />
-                <div className="flex flex-col items-center opacity-90">
+                <div
+                  className={`flex flex-col items-center transition-opacity duration-500 ${
+                    isFinished ? 'opacity-25' : 'opacity-95'
+                  }`}
+                >
                   <Trophy
-                    className={`w-10 h-10 text-[#ffb52e] ${
+                    className={`w-12 h-12 text-[#ffb52e] ${
                       isFinished
                         ? 'scale-115 drop-shadow-[0_0_24px_rgba(255,181,46,1)]'
-                        : 'drop-shadow-[0_0_14px_rgba(255,181,46,0.65)]'
+                        : 'drop-shadow-[0_0_16px_rgba(255,181,46,0.7)]'
                     }`}
                   />
-                  <span className="mt-1 font-mono-num text-[14px] font-black text-[#ffcd5c]">
+                  <span className="mt-1.5 font-mono-num text-[20px] font-black text-[#ffcd5c]">
                     {maxScalePts} pts
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white/75">
-                    <Flag className="w-3 h-3" /> {isFinished ? 'CAMPEÃO' : 'CHEGADA'}
+                  <span className="inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-wider text-white/80">
+                    <Flag className="w-3.5 h-3.5" /> {isFinished ? 'CAMPEÃO' : 'CHEGADA'}
                   </span>
                 </div>
               </div>
 
-              {/* Cavalinhos (container termina na linha quadriculada: >100% cruza a linha) */}
-              <div className="absolute left-[162px] right-[250px] top-[14px] bottom-0 overflow-visible">
+              {/* Cavalinhos (iniciam limpos após a barra esquerda e atravessam a faixa quadriculada >100%) */}
+              <div className="absolute left-[196px] right-[280px] top-[16px] bottom-0 overflow-visible">
                 {runners.map((runner, idx) => {
                   const { participant } = runner;
                   const stableIdx = Number.isFinite(participant.sortOrder)
@@ -358,29 +362,30 @@ export function HorsesRaceOverlay({
                   const isTurbo = (showEventBurst && runner.justScoredPts > 0) || runner.isChampion;
                   const isLeader = runner.rank === 1 && decidedCount > 0 && runner.pts > 0;
                   const tieNudge = runner.isChampion
-                    ? Math.floor(Math.max(0, champIdx) / 3) * 28
-                    : ((stableIdx % 4) - 1.5) * 6;
+                    ? Math.floor(Math.max(0, champIdx) / 3) * 20
+                    : (Math.floor(stableIdx / 3) % 3) * 14;
 
                   return (
                     <div
                       key={participant.id}
                       className="absolute transition-all duration-[1150ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                       style={{
-                        left: `calc(${runner.progressPct}% + ${tieNudge}px)`,
+                        left: runner.isChampion
+                          ? `calc(100% + 14px + ${tieNudge}px)`
+                          : `calc(${runner.progressPct * 0.84}% + ${tieNudge}px)`,
                         top: `${LANE_TOPS[lane]}px`,
                         zIndex: runner.isChampion ? 50 : isTurbo ? 40 : isLeader ? 30 : 10 + lane,
-                        transform: 'translateX(-50%)',
                       }}
                     >
                       {runner.isChampion ? (
-                        <div className="absolute -top-9 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap rounded-full bg-gradient-to-r from-[#ffb52e] to-[#fde047] px-3 py-0.5 text-[12px] font-black uppercase tracking-wider text-[#140928] shadow-[0_0_22px_rgba(255,181,46,0.95)] animate-bounce">
+                        <div className="absolute -top-9 left-[48px] -translate-x-1/2 z-50 whitespace-nowrap rounded-full bg-gradient-to-r from-[#ffb52e] to-[#fde047] px-3.5 py-0.5 text-[14px] font-black uppercase tracking-wider text-[#140928] shadow-[0_0_24px_rgba(255,181,46,0.95)] animate-bounce">
                           🏆 CAMPEÃO!
                         </div>
                       ) : (
                         isTurbo && (
                           <div
                             key={`${lastEvent?.seq}-${participant.id}`}
-                            className="animate-float-pts absolute -top-9 left-1/2 z-50 whitespace-nowrap rounded-full bg-[#5ee6a8] px-2.5 py-0.5 font-mono-num text-[15px] font-black text-[#120822] shadow-[0_0_18px_rgba(94,230,168,0.9)]"
+                            className="animate-float-pts absolute -top-9 left-[48px] z-50 whitespace-nowrap rounded-full bg-[#5ee6a8] px-3 py-0.5 font-mono-num text-[18px] font-black text-[#120822] shadow-[0_0_18px_rgba(94,230,168,0.95)]"
                           >
                             +{runner.justScoredPts} {runner.justScoredPts >= 3 ? '🔥' : ''}
                           </div>
@@ -390,12 +395,12 @@ export function HorsesRaceOverlay({
                       <div className="relative flex items-center">
                         <div className={`relative ${isTurbo ? 'animate-gallop-turbo' : 'animate-gallop'}`}>
                           {isLeader && (
-                            <Crown className="absolute -top-6 left-[24px] w-5 h-5 text-[#ffb52e] fill-[#ffb52e] drop-shadow-[0_0_8px_rgba(255,181,46,0.95)]" />
+                            <Crown className="absolute -top-7 left-[32px] w-6 h-6 text-[#ffb52e] fill-[#ffb52e] drop-shadow-[0_0_10px_rgba(255,181,46,0.95)]" />
                           )}
 
-                          {/* Avatar montado como jóquei em cima da sela */}
+                          {/* Avatar grande montado como jóquei em cima da sela */}
                           <div
-                            className={`absolute -top-2 left-[19px] z-10 rounded-full p-[2px] shadow-md ${
+                            className={`absolute -top-3 left-[24px] z-10 rounded-full p-[2.5px] shadow-lg ${
                               isTurbo ? 'animate-pulse-ring' : ''
                             }`}
                             style={{
@@ -407,21 +412,22 @@ export function HorsesRaceOverlay({
                               avatarUrl={participant.avatarUrl}
                               color={participant.color}
                               showPhoto={showAvatars}
-                              sizeClass="w-7 h-7"
+                              sizeClass="w-10 h-10"
+                              className="text-[16px]"
                             />
                           </div>
 
                           <HorseSvg color={participant.color} turbo={isTurbo} />
                         </div>
 
-                        {/* Etiqueta de nick + pontos colada ao cavalinho */}
+                        {/* Etiqueta grande e super legível de nick + pontos */}
                         <div
-                          className="-ml-2 -mt-6 flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 shadow-[0_4px_12px_rgba(0,0,0,0.75)] whitespace-nowrap"
+                          className="-ml-2 -mt-6 flex items-center gap-2 rounded-full border-2 px-3.5 py-1 shadow-[0_5px_16px_rgba(0,0,0,0.85)] whitespace-nowrap"
                           style={{
                             backgroundColor:
                               runner.isChampion || isLeader
                                 ? 'rgba(38, 22, 6, 0.96)'
-                                : 'rgba(18, 9, 36, 0.92)',
+                                : 'rgba(16, 8, 34, 0.94)',
                             borderColor: runner.isChampion
                               ? '#ffb52e'
                               : isTurbo
@@ -431,12 +437,16 @@ export function HorsesRaceOverlay({
                                   : participant.color,
                           }}
                         >
-                          {isTurbo && <Sparkles className="w-3 h-3 text-[#ffb52e]" />}
-                          <span className="text-[12px] font-extrabold text-white max-w-[100px] truncate">
+                          {isTurbo && <Sparkles className="w-4 h-4 text-[#ffb52e]" />}
+                          <span
+                            className={`text-[18px] font-extrabold text-white truncate leading-none ${
+                              runner.isChampion ? 'max-w-[125px]' : 'max-w-[175px]'
+                            }`}
+                          >
                             {participant.name}
                           </span>
                           <span
-                            className="font-mono-num text-[12px] font-black px-1.5 py-px rounded-full text-[#120822]"
+                            className="font-mono-num text-[17px] font-black px-2 py-0.5 rounded-full text-[#120822] leading-none"
                             style={{
                               backgroundColor:
                                 runner.isChampion || isLeader ? '#ffb52e' : participant.color,
