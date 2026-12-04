@@ -116,8 +116,8 @@ function useCanvasFit() {
       const scale = Math.min(width / CANVAS_W, height / CANVAS_H);
       setFit({
         scale,
-        left: (width - CANVAS_W * scale) / 2,
-        top: (height - CANVAS_H * scale) / 2,
+        left: Math.round((width - CANVAS_W * scale) / 2),
+        top: Math.round((height - CANVAS_H * scale) / 2),
       });
     };
     update();
@@ -160,7 +160,7 @@ export function HorsesRaceOverlay({
           height: CANVAS_H,
           left: fit.left,
           top: fit.top,
-          transform: `scale(${fit.scale})`,
+          transform: Math.abs(fit.scale - 1) < 0.001 ? undefined : `scale(${fit.scale})`,
         }}
       >
         {!hasRunners ? (
